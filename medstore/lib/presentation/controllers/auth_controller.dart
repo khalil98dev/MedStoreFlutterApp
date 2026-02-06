@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:medstore_app/domain/entities/register.dart';
-import '../../data/repository/repository.dart';
 import '../../data/services/auth_service.dart';
 import '../../domain/entities/user.dart';
 
 class AuthController extends ChangeNotifier {
-  final Repository _repository = Repository();
   final AuthService _authService = AuthService();
 
   User? _currentUser;
@@ -22,16 +20,19 @@ class AuthController extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
 
-    final user = await _repository.login(username, password);
+    final result = await _authService.login(username, password);
 
     _isLoading = false;
-    if (user != null) {
-      _currentUser = user;
+
+    if (result['success'] == true) {
+      // Optional: store token or user data
+      _currentUser = result['data'];
+
       notifyListeners();
       return true;
     }
 
-    _errorMessage = 'Invalid credentials';
+    _errorMessage = result['message'] ?? 'Invalid credentials';
     notifyListeners();
     return false;
   }

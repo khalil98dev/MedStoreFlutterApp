@@ -1,6 +1,6 @@
 class ApiConfig {
   // Base URL - Change this when needed
-  static const String baseUrl = 'http://10.0.2.2:5039';
+  static const String baseUrl = 'http://192.168.1.3:5039';
 
   // API Endpoints
   static const String loginEndpoint = '/api/Auth/Login';

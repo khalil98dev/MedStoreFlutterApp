@@ -9,15 +9,25 @@ class AuthService {
   Future<Map<String, dynamic>> login(String username, String password) async {
     try {
       final response = await http.post(
-        Uri.parse(ApiConfig.loginUrl),
-        headers: ApiConfig.headers,
-        body: jsonEncode({'username': username, 'password': password}),
+        Uri.parse(ApiConfig.loginUrl), // http://192.168.1.3:5039/api/Auth/Login
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: jsonEncode({
+          'UserName': username, // match C# property
+          'Password': password,
+        }),
       );
 
       if (response.statusCode == 200) {
         return {'success': true, 'data': jsonDecode(response.body)};
       } else {
-        return {'success': false, 'message': 'Invalid credentials'};
+        return {
+          'success': false,
+          'message':
+              jsonDecode(response.body)['message'] ?? 'Invalid credentials'
+        };
       }
     } catch (e) {
       return {'success': false, 'message': 'Connection error: ${e.toString()}'};
